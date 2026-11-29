@@ -178,9 +178,20 @@ function fpt_login_style(string $context): void
 function fpt_login_skip(): void
 {
     $lang = fpt_request_lang();
-    $label = $lang === 'sv' ? 'Hoppa till formuläret' : 'Skip to the form';
+    $label = $lang === 'sv' ? 'Hoppa till inloggningen' : 'Skip to sign-in';
     $heading = $lang === 'sv' ? 'Logga in' : 'Log in';
-    echo '<a class="fpt-skip" href="#username">' . htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>';
+    $target = '#username';
+    if (function_exists('pk_login_order')) {
+        $first = pk_login_order()[0] ?? 'passkey';
+        if ($first === 'passkey') {
+            $target = '#pk-login';
+        } elseif ($first === 'external') {
+            $target = '#oidc-login-title';
+        } else {
+            $target = '#pk-password-summary';
+        }
+    }
+    echo '<a class="fpt-skip" href="' . htmlspecialchars($target, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">' . htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>';
     echo '<h1 class="fpt-login-title">' . htmlspecialchars($heading, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</h1>';
     echo '<div id="fpt-auth-modules">';
     foreach (fpt_auth_modules() as $module) {
