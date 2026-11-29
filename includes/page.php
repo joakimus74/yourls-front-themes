@@ -188,7 +188,8 @@ function fpt_login_skip(): void
         if ($id === '') {
             continue;
         }
-        echo '<section id="fpt-auth-' . htmlspecialchars($id, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '"></section>';
+        $html = isset($module['html']) && is_string($module['html']) ? $module['html'] : '';
+        echo '<section id="fpt-auth-' . htmlspecialchars($id, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">' . $html . '</section>';
     }
     echo '</div>';
 }
