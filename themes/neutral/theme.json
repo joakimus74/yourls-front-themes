@@ -1,0 +1,15 @@
+{
+  "id": "neutral",
+  "name": "Neutral",
+  "colors": {
+    "background": "#ffffff",
+    "surface": "#f3f1ea",
+    "text": "#1a1a1a",
+    "muted": "#1a1a1a",
+    "accent": "#0a2f66",
+    "accent_text": "#ffffff",
+    "border": "#1a1a1a",
+    "focus": "#0a2f66"
+  },
+  "font": "Georgia, serif"
+}
