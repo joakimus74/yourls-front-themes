@@ -43,6 +43,9 @@ yourls_add_filter('aff_themes', 'fpt_bridge_affiliate_theme');
 yourls_add_action('plugins_loaded', 'fpt_register_admin_page');
 yourls_add_action('pre_load_template', 'fpt_on_pre_load_template', 1);
 yourls_add_action('loader_failed', 'fpt_on_loader_failed');
+yourls_add_action('pre_html_head', 'fpt_login_headers');
+yourls_add_filter('shunt_no_frame_header', 'fpt_shunt_frame_header');
+fpt_ensure_directory_index();
 yourls_add_action('html_head', 'fpt_login_style');
 yourls_add_action('login_form_top', 'fpt_login_skip');
 

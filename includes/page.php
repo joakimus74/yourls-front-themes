@@ -162,8 +162,26 @@ function fpt_login_url(): string
     return '/admin/';
 }
 
-function fpt_login_style(string $context): void
+function fpt_login_headers(mixed $context = ''): void
 {
+    if (is_array($context)) {
+        $context = (string) ($context[0] ?? '');
+    }
+    if ($context !== 'login' || headers_sent()) {
+        return;
+    }
+    $GLOBALS['yourls_login_frame_deny'] = true;
+    header('X-Frame-Options: DENY');
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: no-referrer');
+    header("Content-Security-Policy: frame-ancestors 'none'");
+}
+
+function fpt_login_style(mixed $context): void
+{
+    if (is_array($context)) {
+        $context = (string) ($context[0] ?? '');
+    }
     if ($context !== 'login') {
         return;
     }
@@ -213,6 +231,7 @@ function fpt_serve_root(): void
             header('Location: ' . $settings['redirect_url'], true, 302);
             header('Cache-Control: no-store');
             header('Referrer-Policy: no-referrer');
+            header('X-Frame-Options: DENY');
         }
         exit;
     }
@@ -227,7 +246,8 @@ function fpt_serve_root(): void
         header('X-Content-Type-Options: nosniff');
         header('Referrer-Policy: no-referrer');
         header('Cache-Control: no-store');
-        header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'self'; base-uri 'none'");
+        header('X-Frame-Options: DENY');
+        header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
     }
     echo fpt_render_front(fpt_request_lang(), $theme, $loggedIn);
     exit;
@@ -235,6 +255,9 @@ function fpt_serve_root(): void
 
 function fpt_on_pre_load_template(mixed $request): void
 {
+    if (is_array($request)) {
+        $request = $request[0] ?? '';
+    }
     if (fpt_is_root_request($request)) {
         fpt_serve_root();
     }
@@ -242,9 +265,30 @@ function fpt_on_pre_load_template(mixed $request): void
 
 function fpt_on_loader_failed(mixed $request): void
 {
+    if (is_array($request)) {
+        $request = $request[0] ?? '';
+    }
     if (fpt_is_root_request($request)) {
         fpt_serve_root();
     }
+}
+
+function fpt_shunt_frame_header(mixed $shunt): mixed
+{
+    return !empty($GLOBALS['yourls_login_frame_deny']) ? true : $shunt;
+}
+
+function fpt_ensure_directory_index(): void
+{
+    if (!defined('YOURLS_ABSPATH') || defined('FPT_TESTING')) {
+        return;
+    }
+    $root = rtrim((string) YOURLS_ABSPATH, '/');
+    $index = $root . '/index.php';
+    if (is_file($index) || !is_dir($root) || !is_writable($root) || !is_file($root . '/yourls-loader.php')) {
+        return;
+    }
+    file_put_contents($index, "<?php\nrequire __DIR__ . '/yourls-loader.php';\n");
 }
 
 function fpt_is_root_request(mixed $request): bool

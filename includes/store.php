@@ -213,7 +213,7 @@ function fpt_clean_links(array $links): array
 function fpt_safe_https_url(string $url): string
 {
     $url = trim($url);
-    if ($url === '' || strlen($url) > 300 || preg_match('/[\s\x00-\x1F]/', $url)) {
+    if ($url === '' || strlen($url) > 300 || preg_match('/[\s\x00-\x1F\\\\]/', $url)) {
         return '';
     }
     $parts = parse_url($url);
