@@ -8,7 +8,7 @@ License: MIT.
 
 ## Install
 
-Copy `plugin/front-themes` to `user/plugins/front-themes` and activate **Front Page & Themes**. Open **Front page** in the admin menu.
+Clone this repository into `user/plugins/yourls-front-themes` and activate **Front Page & Themes**. Open **Front page** in the admin menu.
 
 The site root then shows the landing page instead of a 403. Choose **Redirect** if the root should send people to an `https` address instead.
 
@@ -41,7 +41,32 @@ If Affiliate Switch is also active and still on its neutral theme, its disclosur
 
 `list_themes`, `get_theme`, and `get_front_page` are read-only. `install_theme` creates a theme and is refused below 7:1. `activate_theme` and `set_front_page` change settings and are not destructive. `delete_theme` deletes a custom theme and is marked destructive. Built-in themes cannot be deleted.
 
-Requires YOURLS 1.10.5 or newer and PHP 8.1 or newer. To upgrade, replace this folder. Settings stay in the database. Deactivating does not delete them. See [Upgrade and uninstall](../../README.md#upgrade-and-uninstall).
+Requires YOURLS 1.10.5 or newer and PHP 8.1 or newer. To upgrade, replace this folder. Settings stay in the database. Deactivating does not delete them. 
+
+
+## Upgrade and uninstall
+
+Replace this directory, or pull the latest commit, to upgrade. When this plugin needs a library, `vendor/` is already included. Settings stay in the YOURLS database. Deactivating or deleting the plugin does not delete those settings. If password sign-in was turned off, put `define('YOURLS_PASSKEY_PASSWORD_LOGIN', true);` in `user/config.php` before removing [Passkeys](https://github.com/joakimus74/yourls-passkeys), or deactivate that plugin and the password form returns.
+
+## Security
+
+A root redirect accepts only an `https` URL with a normal host. Theme CSS cannot contain `url(` or `@import`. SVG logos keep a small set of drawing elements. In redirect mode the site root never runs PHP; other plugins must use `yourls-loader.php`.
+
+Report a vulnerability privately to the maintainer of the install. Do not open a public issue that includes a working exploit, a live token, or a recovery code. See [SECURITY.md](SECURITY.md).
+
+## Accessibility
+
+Pages this plugin renders aim at WCAG 2.2 AAA for contrast, target size, and keyboard use, and at least AA elsewhere. Text, buttons, and links it colours are at least 7:1. Focus is a 3px outline. Action controls are at least 44px on the short side. Errors are exposed as alerts. This is not a certificate for unmodified YOURLS admin screens.
+
+## Other plugins
+
+- [AI Connector](https://github.com/joakimus74/yourls-ai-connector)
+- [QR Styles](https://github.com/joakimus74/yourls-qr-styles)
+- [Affiliate Switch](https://github.com/joakimus74/yourls-affiliate-switch)
+- [Passkeys](https://github.com/joakimus74/yourls-passkeys)
+- [External sign-in](https://github.com/joakimus74/yourls-oidc-login)
+- [Link check](https://github.com/joakimus74/yourls-link-checker)
+- [Hide Version](https://github.com/joakimus74/yourls-hide-version)
 
 ## Svenska
 
