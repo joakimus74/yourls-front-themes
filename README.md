@@ -1,5 +1,7 @@
 # Front Page & Themes for YOURLS
 
+[![Listed in Awesome YOURLS!](https://img.shields.io/badge/Awesome-YOURLS-C5A3BE)](https://github.com/YOURLS/awesome-yourls/)
+
 A public landing page for the YOURLS root, and themes shared by that page and the login screen. Short links and QR codes are unchanged: a keyword still goes through `yourls-go.php`.
 
 The public themes are **Neutral** and **Neutral dark**. Both pass 7:1 for text, buttons, and links. A theme that does not is refused. This package has no personal or city brand. Another plugin can add themes with the `fpt_themes` filter.
