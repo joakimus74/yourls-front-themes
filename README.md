@@ -83,3 +83,9 @@ Roten kan i stället skicka vidare till en https-adress. I omdirigeringsläge k�
 Ett tema är färger, ett typsnitt, valfri SVG-logotyp och valfri CSS. Skript, `url()` och `@import` tas bort. Ingen adress hämtas när sidan visas.
 
 Inloggningsformuläret är detsamma. Temat ändrar bara utseendet. Fler inloggningssätt kan läggas till senare via filtret `fpt_auth_modules`. Inga sådana finns i den här versionen.
+
+## How AI was used
+
+This plugin was built with heavy AI assistance, using Cursor cloud agents between November and December 2026. The exact model version for each change was not recorded. I (Joakim Uppsäll-Sjögren) decided what it should do, wrote the requirements, including the accessibility goals, and tested it on my own live YOURLS install. Most of the code, tests and documentation were written by the AI agents, which is why the commits are by `Cursor Agent`. Every change was checked against the automated tests before it was published.
+
+If you find a bug or a security issue, please open an issue.
